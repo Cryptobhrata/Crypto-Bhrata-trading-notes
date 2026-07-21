@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Bhrata — Technical Analysis Notes</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{-webkit-user-select:none;user-select:none;font-family:'Segoe UI',system-ui,sans-serif;background:#060D18;color:#E2E8F0;min-height:100vh}
+@media print{body *{display:none!important}body::after{display:block!important;content:"Printing disabled. © Crypto Bhrata";font-size:24px;text-align:center;margin-top:40px;color:#000}}
+:root{
+  --teal:#0CCFBE;--gold:#F5A623;--coral:#FF5A5A;--purple:#8B6BE8;
+  --green:#22C55E;--navy:#0D1B2E;--card:#0F2137;--border:#1E3A52;
+  --slate:#7F9AB5;--t1:#FFFFFF;--t2:#CBD5E1;--t3:#475569;
+}
+/* ── Login ── */
+#ls{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060D18;z-index:999;padding:1rem}
+.lb{background:#0D1B2E;border:1px solid #1E3A52;border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:400px;text-align:center}
+.ll{font-size:1.6rem;font-weight:700;color:var(--teal);letter-spacing:-0.5px}
+.ll span{color:var(--gold)}
+.ls2{font-size:.75rem;color:var(--slate);margin-bottom:1.8rem;letter-spacing:1px;text-transform:uppercase}
+.li{display:block;text-align:left;font-size:.72rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.35rem}
+.linp{width:100%;padding:.7rem 1rem;background:#060D18;border:1px solid #1E3A52;border-radius:10px;color:#E2E8F0;font-size:.9rem;outline:none;margin-bottom:.9rem;transition:border-color .2s}
+.linp:focus{border-color:var(--teal)}
+.lbtn{width:100%;padding:.82rem;background:var(--teal);color:#060D18;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:.3px;transition:opacity .2s}
+.lbtn:hover{opacity:.9}
+.lerr{margin-top:.75rem;padding:.6rem 1rem;background:#FF5A5A18;border:1px solid #FF5A5A44;border-radius:8px;color:#FF5A5A;font-size:.8rem;display:none}
+.lft{margin-top:1.2rem;font-size:.73rem;color:#3A5568}
+/* ── Watermark ── */
+#wm{position:fixed;inset:0;pointer-events:none;z-index:998;overflow:hidden}
+.wt{position:absolute;font-weight:700;white-space:nowrap;color:rgba(12,207,190,.055);letter-spacing:2px;user-select:none;pointer-events:none;font-size:clamp(1rem,3vw,2rem);transform:rotate(-35deg)}
+/* ── Portal ── */
+#portal{display:none}
+/* ── Navbar ── */
+.nb{position:sticky;top:0;z-index:100;background:#060D18ee;backdrop-filter:blur(12px);border-bottom:1px solid #1E3A52;padding:.7rem 1.4rem;display:flex;align-items:center;justify-content:space-between}
+.nbrand{font-size:1.1rem;font-weight:700;color:var(--teal)}
+.nbrand span{color:var(--gold)}
+.nbadge{font-size:.73rem;font-weight:500;background:#0CCFBE18;color:var(--teal);border:1px solid #0CCFBE33;padding:.28rem .7rem;border-radius:20px}
+.nlogout{font-size:.73rem;color:var(--slate);background:none;border:1px solid #1E3A52;padding:.28rem .7rem;border-radius:20px;cursor:pointer;font-family:inherit;margin-left:.5rem;transition:all .2s}
+.nlogout:hover{border-color:var(--coral);color:var(--coral)}
+/* ── Content ── */
+.wrap{max-width:900px;margin:0 auto;padding:1.8rem 1.2rem 4rem}
+/* ── Hero ── */
+.hero{background:linear-gradient(135deg,#0D1B2E,#0F2137);border:1px solid #1E3A52;border-radius:16px;padding:1.8rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::after{content:'📊';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:4.5rem;opacity:.07}
+.htag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);background:#0CCFBE18;border:1px solid #0CCFBE33;padding:.22rem .7rem;border-radius:20px;margin-bottom:.7rem}
+.htitle{font-size:clamp(1.4rem,4vw,2rem);font-weight:700;color:#E2E8F0;line-height:1.2}
+.htitle span{color:var(--teal)}
+.hmeta{font-size:.8rem;color:var(--slate);display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.65rem}
+/* ── Progress ── */
+.pgwrap{margin-bottom:1.4rem}
+.pglbl{display:flex;justify-content:space-between;font-size:.73rem;color:var(--slate);margin-bottom:.35rem}
+.pgbar{height:4px;background:#1E3A52;border-radius:2px;overflow:hidden}
+.pgfill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:2px;transition:width .4s ease}
+/* ── Section accordion ── */
+.sb{margin-bottom:.9rem}
+.sh{background:#0D1B2E;border:1px solid #1E3A52;border-radius:12px;padding:.95rem 1.2rem;display:flex;align-items:center;gap:.7rem;cursor:pointer;transition:all .2s;user-select:none}
+.sh:hover{border-color:#0CCFBE44;background:#0F2137}
+.sh.open{border-color:#0CCFBE55;border-radius:12px 12px 0 0}
+.sn{font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--teal);background:#0CCFBE18;border:1px solid #0CCFBE33;padding:.18rem .6rem;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.st{flex:1;font-size:.93rem;font-weight:600;color:#E2E8F0}
+.sc{font-size:.72rem;color:var(--slate);white-space:nowrap}
+.sa{color:var(--slate);font-size:.78rem;transition:transform .25s}
+.sh.open .sa{transform:rotate(180deg)}
+.nb2{background:#0A1929;border:1px solid #1E3A52;border-top:none;border-radius:0 0 12px 12px;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.nb2.open{max-height:99999px}
+.ni{padding:1.4rem}
+/* ── Topic ── */
+.tp{margin-bottom:1.6rem}
+.tp:last-child{margin-bottom:0}
+.tpt{font-size:.92rem;font-weight:700;color:var(--gold);margin-bottom:.75rem;display:flex;align-items:center;gap:.45rem}
+.tpt::before{content:'';width:3px;height:16px;background:var(--gold);border-radius:2px;flex-shrink:0}
+/* ── Note items ── */
+.ni2{display:flex;gap:.55rem;padding:.5rem 0;border-bottom:1px solid #1E3A5230;line-height:1.65}
+.ni2:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:.55rem}
+.nt{font-size:.87rem;color:#CBD5E1}
+.nt strong{color:#E2E8F0;font-weight:600}
+.nt .h{color:var(--teal);font-weight:500}
+.nt .w{color:var(--coral);font-weight:500}
+.nt .g{color:var(--gold);font-weight:500}
+.nt .gr{color:var(--green);font-weight:500}
+/* ── Boxes ── */
+.tk{background:#0CCFBE0D;border:1px solid #0CCFBE33;border-left:3px solid var(--teal);border-radius:8px;padding:.8rem 1rem;margin-top:.9rem}
+.tkl{font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--teal);text-transform:uppercase;margin-bottom:.35rem}
+.tk p{font-size:.84rem;color:#CBD5E1;line-height:1.65}
+.wb{background:#FF5A5A0D;border:1px solid #FF5A5A33;border-left:3px solid var(--coral);border-radius:8px;padding:.8rem 1rem;margin-top:.75rem}
+.wb p{font-size:.84rem;color:#FCA5A5;line-height:1.65}
+.fb{background:#F5A6230D;border:1px solid #F5A62333;border-radius:8px;padding:.7rem 1rem;margin:.7rem 0;text-align:center}
+.ft{font-size:.95rem;font-weight:700;color:var(--gold);font-family:'Courier New',monospace}
+.hr{border:none;border-top:1px solid #1E3A52;margin:1.2rem 0}
+/* ── Tables ── */
+table{width:100%;border-collapse:collapse;margin-top:.7rem;font-size:.82rem}
+th{background:#0D1B2E;color:var(--teal);padding:.55rem .75rem;text-align:left;border-bottom:1px solid #1E3A52;font-weight:600;font-size:.75rem;letter-spacing:.4px}
+td{color:#CBD5E1;padding:.5rem .75rem;border-bottom:1px solid #1E3A5230}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#0CCFBE06}
+/* ── SVG chart containers ── */
+.chart-box{background:#0D1B2E;border:1px solid #1E3A52;border-radius:12px;padding:1rem;margin:1rem 0;overflow:hidden}
+.chart-title{font-size:.75rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem}
+svg text{font-family:'Segoe UI',system-ui,sans-serif}
+/* ── Comparison grid ── */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.75rem}
+.ccard{border-radius:10px;padding:.9rem 1rem}
+.ccard.bull{background:#22C55E0D;border:1px solid #22C55E33}
+.ccard.bear{background:#FF5A5A0D;border:1px solid #FF5A5A33}
+.ccard h4{font-size:.82rem;font-weight:700;margin-bottom:.6rem}
+.ccard.bull h4{color:var(--green)}
+.ccard.bear h4{color:var(--coral)}
+.ccard p{font-size:.8rem;color:#CBD5E1;line-height:1.6}
+/* ── Priority badge ── */
+.ptag{display:inline-block;font-size:.68rem;padding:.2rem .65rem;border-radius:20px;margin-left:.5rem;font-weight:600;vertical-align:middle}
+.premium{background:#F5A62322;color:var(--gold);border:1px solid #F5A62344}
+.new{background:#0CCFBE22;color:var(--teal);border:1px solid #0CCFBE44}
+/* ── Responsive ── */
+@media(max-width:600px){.cg{grid-template-columns:1fr}.wrap{padding:1rem 1rem 3rem}.ni{padding:1rem}.hero{padding:1.2rem}}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="ls">
+  <div class="lb">
+    <div class="ll">Crypto<span>Bhrata</span></div>
+    <div class="ls2">Technical Analysis Notes Portal</div>
+    <div style="font-size:2rem;margin-bottom:1rem">📈</div>
+    <label class="li" for="uid">Enrollment ID</label>
+    <input class="linp" type="text" id="uid" placeholder="e.g. rahul_cb25" autocomplete="off">
+    <label class="li" for="upw">Access Key</label>
+    <input class="linp" type="password" id="upw" placeholder="Enter your access key" autocomplete="off">
+    <button class="lbtn" onclick="doLogin()">🔓 Access Notes</button>
+    <div class="lerr" id="lerr">❌ Wrong ID or key. Contact instructor.</div>
+    <div class="lft">🔒 View-only. Copy, print & download disabled.<br>© 2025 Crypto Bhrata. All rights reserved.</div>
+  </div>
+</div>
+
+<!-- WATERMARK -->
+<div id="wm" style="display:none">
+  <div class="wt" id="wt1" style="top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg)">CRYPTO BHRATA — STUDENT NOTES</div>
+  <div class="wt" id="wt2" style="top:20%;left:50%;transform:translate(-50%,-50%) rotate(-35deg)">PERSONAL COPY — DO NOT SHARE</div>
+  <div class="wt" id="wt3" style="top:80%;left:50%;transform:translate(-50%,-50%) rotate(-35deg)">PERSONAL COPY — DO NOT SHARE</div>
+</div>
+
+<!-- PORTAL -->
+<div id="portal">
+<nav class="nb">
+  <div class="nbrand">Crypto<span>Bhrata</span></div>
+  <div>
+    <span class="nbadge" id="snb">Student</span>
+    <button class="nlogout" onclick="doLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="htag">📊 TA Learning Session — Complete Notes</div>
+    <div class="htitle">Technical <span>Analysis</span> — Full Course</div>
+    <div style="font-size:.83rem;color:var(--slate);margin-top:.3rem">Psychology · Candlesticks · Indicators · SMC/ICT · Confluence · Journal</div>
+    <div class="hmeta">
+      <span>📚 14 Modules</span><span>🎯 50+ Topics</span><span>📈 Visual Charts Included</span><span>👨‍🏫 Crypto Bhrata</span>
+    </div>
+  </div>
+
+  <div class="pgwrap">
+    <div class="pglbl"><span>Study Progress</span><span id="pgt">0 / 14 modules opened</span></div>
+    <div class="pgbar"><div class="pgfill" id="pgf" style="width:0%"></div></div>
+  </div>
+
+  <!-- ═══════════ MODULE A: WHY TRADERS LOSE ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD A</span>
+      <span class="st">Why Traders Lose Money</span>
+      <span class="sc">Foundation</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">The 4 Root Causes of Failure</div>
+        <div class="fb"><div class="ft">No Knowledge + No Plan + No Risk Management + Emotions = Loss</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">No Knowledge</span> — Buying coins without understanding what they are or why. Treating crypto like a lottery ticket.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">No Plan</span> — No defined entry, no target, no stop-loss. Winging it based on Telegram groups and YouTube calls.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">No Risk Management</span> — Putting all money in one coin. No stop-loss. 100% in, 100% out.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">Emotions</span> — FOMO, greed, fear, revenge trading. The market is designed to make you emotional — and emotional traders lose.</div></div>
+        <div class="tk"><div class="tkl">⚡ Reality Check</div><p>90% of retail traders lose money. The 10% who win have a <strong>written plan, strict risk management, and emotional discipline</strong>. Technical Analysis is just the tool — discipline is what makes it profitable.</p></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="tp">
+        <div class="tpt">Trading Rules — The Foundation</div>
+        <table>
+          <tr><th>#</th><th>Rule</th><th>Why It Matters</th></tr>
+          <tr><td>1</td><td>Never FOMO into a trade</td><td>If the train left, wait for the next one. Setups repeat.</td></tr>
+          <tr><td>2</td><td>Never invest full amount in one coin</td><td>Diversification limits catastrophic loss.</td></tr>
+          <tr><td>3</td><td>Always use a stop-loss</td><td>Limits loss to a small amount. Non-negotiable.</td></tr>
+          <tr><td>4</td><td>Don't buy rocket-like coins</td><td>Buying after 100% rise = buying someone else's exit.</td></tr>
+          <tr><td>5</td><td>Buy at support or dip</td><td>Better entry = smaller SL = larger position = better RR.</td></tr>
+          <tr><td>6</td><td>Buy in 2 parts: 50%–50%</td><td>First buy tests. If price dips more, second at better price.</td></tr>
+        </table>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE B: TA BASICS ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD B</span>
+      <span class="st">Technical Analysis — What & Why</span>
+      <span class="sc">4 topics</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">What is Technical Analysis?</div>
+        <div class="ni2"><div class="dot"></div><div class="nt">TA is a research technique to <strong>identify trading opportunities</strong> based on the actions of market participants — visualised through price charts and volume.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">TA is NOT about predicting the future.</span> It is about identifying high-probability setups where the risk:reward is in your favour.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">TA = WHEN to enter/exit.</span> <span class="g">FA = WHAT to buy.</span> Best traders use both together.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt">TA is best for <strong>short-term trades</strong> (minutes to weeks). For long-term investing (months to years) — use Fundamental Analysis.</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">3 Core Assumptions of TA</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">1. Markets Discount Everything</span> — All known information (news, earnings, macro events) is already reflected in the current price. The chart IS the truth.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">2. Price Moves in Trends</span> — Prices follow trends (uptrend, downtrend, sideways). A trend tends to continue until it clearly reverses. Trade with the trend.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">3. History Repeats Itself</span> — Human psychology (fear and greed) creates the same chart patterns again and again. These patterns have known outcomes.</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Chart Types</div>
+        <table>
+          <tr><th>Chart Type</th><th>What It Shows</th><th>Best For</th></tr>
+          <tr><td><strong>Line Chart</strong></td><td>Only closing prices connected</td><td>Quick overview of trend direction</td></tr>
+          <tr><td><strong>Bar Chart</strong></td><td>OHLC as vertical bars</td><td>Detailed price action without clutter</td></tr>
+          <tr><td><span class="h"><strong>Japanese Candlestick</strong></span></td><td>OHLC with visual body</td><td><strong>Most used. Best for patterns.</strong></td></tr>
+          <tr><td>Renko</td><td>Blocks based on price move only</td><td>Filtering noise, trend clarity</td></tr>
+          <tr><td>Point & Figure</td><td>X and O columns</td><td>Long-term S/R identification</td></tr>
+        </table>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE C: CANDLESTICKS ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD C</span>
+      <span class="st">Candlestick Anatomy & Patterns</span>
+      <span class="sc">Visual Guide</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">OHLC — The 4 Values of Every Candle</div>
+        <div class="chart-box">
+          <div class="chart-title">Candlestick Anatomy — Bullish vs Bearish</div>
+          <svg viewBox="0 0 700 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bullish candle -->
+            <line x1="140" y1="30" x2="140" y2="80" stroke="#22C55E" stroke-width="2"/>
+            <rect x="110" y="80" width="60" height="120" fill="#22C55E" rx="2"/>
+            <line x1="140" y1="200" x2="140" y2="240" stroke="#22C55E" stroke-width="2"/>
+            <!-- Labels bullish -->
+            <line x1="175" y1="30" x2="220" y2="30" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="225" y="35" fill="#E2E8F0" font-size="13" font-weight="600">HIGH — ₹50,000</text>
+            <line x1="175" y1="80" x2="220" y2="80" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="225" y="85" fill="#22C55E" font-size="13" font-weight="600">CLOSE — ₹48,000 ✓</text>
+            <text x="230" y="145" fill="#94A3B8" font-size="11" font-style="italic">BODY (green)</text>
+            <line x1="175" y1="200" x2="220" y2="200" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="225" y="205" fill="#22C55E" font-size="13" font-weight="600">OPEN — ₹40,000</text>
+            <line x1="175" y1="240" x2="220" y2="240" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="225" y="245" fill="#E2E8F0" font-size="13" font-weight="600">LOW — ₹38,000</text>
+            <text x="110" y="268" fill="#22C55E" font-size="12" font-weight="700">BULLISH CANDLE</text>
+            <text x="65" y="283" fill="#94A3B8" font-size="11">Close &gt; Open = Buyers Won</text>
+
+            <!-- Bearish candle -->
+            <line x1="560" y1="30" x2="560" y2="70" stroke="#FF5A5A" stroke-width="2"/>
+            <rect x="530" y="70" width="60" height="130" fill="#FF5A5A" rx="2"/>
+            <line x1="560" y1="200" x2="560" y2="248" stroke="#FF5A5A" stroke-width="2"/>
+            <!-- Labels bearish -->
+            <line x1="525" y1="30" x2="495" y2="30" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="340" y="35" fill="#E2E8F0" font-size="13" font-weight="600">HIGH — ₹49,000</text>
+            <line x1="525" y1="70" x2="495" y2="70" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="340" y="75" fill="#FF5A5A" font-size="13" font-weight="600">OPEN — ₹47,000</text>
+            <text x="530" y="143" fill="#94A3B8" font-size="11" font-style="italic">BODY (red)</text>
+            <line x1="525" y1="200" x2="495" y2="200" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="340" y="205" fill="#FF5A5A" font-size="13" font-weight="600">CLOSE — ₹39,000</text>
+            <line x1="525" y1="248" x2="495" y2="248" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="340" y="253" fill="#E2E8F0" font-size="13" font-weight="600">LOW — ₹37,000</text>
+            <text x="528" y="268" fill="#FF5A5A" font-size="12" font-weight="700">BEARISH CANDLE</text>
+            <text x="490" y="283" fill="#94A3B8" font-size="11">Open &gt; Close = Sellers Won</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Upper Wick/Shadow</span> — Price went that high but <em>sellers rejected</em> it. Long upper wick = selling pressure at top.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Lower Wick/Shadow</span> — Price went that low but <em>buyers rejected</em> it. Long lower wick = buying support at bottom.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">CLOSE is the most important value.</span> It shows where price settled after the battle between buyers and sellers.</div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="tp">
+        <div class="tpt">Key Candlestick Patterns — Visual Guide</div>
+        <div class="chart-box">
+          <div class="chart-title">Most Important Reversal Patterns</div>
+          <svg viewBox="0 0 700 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pattern 1: Hammer -->
+            <text x="60" y="20" fill="#F5A623" font-size="12" font-weight="700" text-anchor="middle">HAMMER</text>
+            <text x="60" y="35" fill="#22C55E" font-size="10" text-anchor="middle">(Bullish)</text>
+            <line x1="60" y1="50" x2="60" y2="60" stroke="#22C55E" stroke-width="2"/>
+            <rect x="45" y="60" width="30" height="18" fill="#22C55E" rx="2"/>
+            <line x1="60" y1="78" x2="60" y2="120" stroke="#22C55E" stroke-width="2"/>
+            <text x="60" y="140" fill="#94A3B8" font-size="9" text-anchor="middle">Small body</text>
+            <text x="60" y="152" fill="#94A3B8" font-size="9" text-anchor="middle">Long lower wick</text>
+            <text x="60" y="164" fill="#22C55E" font-size="9" text-anchor="middle">Signal: BUY</text>
+
+            <!-- Pattern 2: Shooting Star -->
+            <text x="180" y="20" fill="#F5A623" font-size="12" font-weight="700" text-anchor="middle">SHOOTING STAR</text>
+            <text x="180" y="35" fill="#FF5A5A" font-size="10" text-anchor="middle">(Bearish)</text>
+            <line x1="180" y1="50" x2="180" y2="85" stroke="#FF5A5A" stroke-width="2"/>
+            <rect x="165" y="85" width="30" height="16" fill="#FF5A5A" rx="2"/>
+            <line x1="180" y1="101" x2="180" y2="112" stroke="#FF5A5A" stroke-width="2"/>
+            <text x="180" y="140" fill="#94A3B8" font-size="9" text-anchor="middle">Long upper wick</text>
+            <text x="180" y="152" fill="#94A3B8" font-size="9" text-anchor="middle">Small body at bottom</text>
+            <text x="180" y="164" fill="#FF5A5A" font-size="9" text-anchor="middle">Signal: SELL</text>
+
+            <!-- Pattern 3: Bullish Engulfing -->
+            <text x="320" y="20" fill="#F5A623" font-size="12" font-weight="700" text-anchor="middle">BULLISH ENGULFING</text>
+            <text x="320" y="35" fill="#22C55E" font-size="10" text-anchor="middle">(Strong Reversal)</text>
+            <rect x="295" y="60" width="24" height="50" fill="#FF5A5A" rx="2"/>
+            <rect x="304" y="50" width="32" height="70" fill="#22C55E" rx="2" opacity=".95"/>
+            <text x="320" y="140" fill="#94A3B8" font-size="9" text-anchor="middle">Green candle</text>
+            <text x="320" y="152" fill="#94A3B8" font-size="9" text-anchor="middle">engulfs red candle</text>
+            <text x="320" y="164" fill="#22C55E" font-size="9" text-anchor="middle">Signal: Strong BUY</text>
+
+            <!-- Pattern 4: Bearish Engulfing -->
+            <text x="450" y="20" fill="#F5A623" font-size="12" font-weight="700" text-anchor="middle">BEARISH ENGULFING</text>
+            <text x="450" y="35" fill="#FF5A5A" font-size="10" text-anchor="middle">(Strong Reversal)</text>
+            <rect x="430" y="60" width="24" height="50" fill="#22C55E" rx="2"/>
+            <rect x="421" y="50" width="32" height="68" fill="#FF5A5A" rx="2" opacity=".95"/>
+            <text x="450" y="140" fill="#94A3B8" font-size="9" text-anchor="middle">Red candle</text>
+            <text x="450" y="152" fill="#94A3B8" font-size="9" text-anchor="middle">engulfs green candle</text>
+            <text x="450" y="164" fill="#FF5A5A" font-size="9" text-anchor="middle">Signal: Strong SELL</text>
+
+            <!-- Pattern 5: Doji -->
+            <text x="608" y="20" fill="#F5A623" font-size="12" font-weight="700" text-anchor="middle">DOJI</text>
+            <text x="608" y="35" fill="#8B6BE8" font-size="10" text-anchor="middle">(Indecision)</text>
+            <line x1="608" y1="45" x2="608" y2="75" stroke="#8B6BE8" stroke-width="2"/>
+            <rect x="595" y="75" width="26" height="3" fill="#8B6BE8" rx="1"/>
+            <line x1="608" y1="78" x2="608" y2="115" stroke="#8B6BE8" stroke-width="2"/>
+            <text x="608" y="140" fill="#94A3B8" font-size="9" text-anchor="middle">Open ≈ Close</text>
+            <text x="608" y="152" fill="#94A3B8" font-size="9" text-anchor="middle">Wicks both sides</text>
+            <text x="608" y="164" fill="#8B6BE8" font-size="9" text-anchor="middle">Trend may change</text>
+
+            <!-- Divider line -->
+            <line x1="0" y1="185" x2="700" y2="185" stroke="#1E3A52" stroke-width="1"/>
+
+            <!-- Context labels -->
+            <text x="200" y="210" fill="#F5A623" font-size="11" font-weight="700">💡 KEY RULE:</text>
+            <text x="200" y="228" fill="#CBD5E1" font-size="11">Bullish patterns at SUPPORT = Buy.   Bearish patterns at RESISTANCE = Sell.</text>
+            <text x="200" y="246" fill="#7F9AB5" font-size="10">A pattern at a random location has LOW probability. Context makes the signal.</text>
+          </svg>
+        </div>
+        <table>
+          <tr><th>Pattern</th><th>Type</th><th>Signal</th><th>Where to Use</th></tr>
+          <tr><td><strong>Hammer</strong></td><td>Single</td><td><span class="gr">Bullish reversal</span></td><td>At support / end of downtrend</td></tr>
+          <tr><td><strong>Shooting Star</strong></td><td>Single</td><td><span class="w">Bearish reversal</span></td><td>At resistance / end of uptrend</td></tr>
+          <tr><td><strong>Bullish Engulfing</strong></td><td>Two candle</td><td><span class="gr">Strong bullish</span></td><td>At support / after drop</td></tr>
+          <tr><td><strong>Bearish Engulfing</strong></td><td>Two candle</td><td><span class="w">Strong bearish</span></td><td>At resistance / after rally</td></tr>
+          <tr><td><strong>Morning Star</strong></td><td>Three candle</td><td><span class="gr">Bullish reversal</span></td><td>At major support zones</td></tr>
+          <tr><td><strong>Evening Star</strong></td><td>Three candle</td><td><span class="w">Bearish reversal</span></td><td>At major resistance zones</td></tr>
+          <tr><td><strong>Doji</strong></td><td>Single</td><td>Indecision</td><td>Look for next candle direction</td></tr>
+        </table>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE D: TREND & S/R ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD D</span>
+      <span class="st">Trend Structure & Support/Resistance</span>
+      <span class="sc">Core Skill</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">3 Types of Trend</div>
+        <div class="chart-box">
+          <div class="chart-title">Trend Types — Visual Comparison</div>
+          <svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Uptrend -->
+            <text x="115" y="18" fill="#22C55E" font-size="12" font-weight="700" text-anchor="middle">UPTREND ↗</text>
+            <polyline points="30,150 60,130 90,140 120,110 150,120 180,85 210,95" fill="none" stroke="#22C55E" stroke-width="2.5"/>
+            <!-- HH and HL labels -->
+            <circle cx="180" cy="85" r="4" fill="#22C55E"/>
+            <text x="185" y="80" fill="#22C55E" font-size="9">HH</text>
+            <circle cx="120" cy="110" r="4" fill="#22C55E"/>
+            <text x="125" y="108" fill="#22C55E" font-size="9">HH</text>
+            <circle cx="90" cy="140" r="4" fill="#22C55E" opacity=".6"/>
+            <text x="70" y="158" fill="#22C55E" font-size="9" opacity=".7">HL</text>
+            <circle cx="150" cy="120" r="4" fill="#22C55E" opacity=".6"/>
+            <text x="155" y="138" fill="#22C55E" font-size="9" opacity=".7">HL</text>
+            <text x="115" y="172" fill="#94A3B8" font-size="10" text-anchor="middle">Higher Highs + Higher Lows</text>
+
+            <!-- Sideways trend -->
+            <text x="365" y="18" fill="#8B6BE8" font-size="12" font-weight="700" text-anchor="middle">SIDEWAYS ↔</text>
+            <polyline points="255,100 285,75 315,105 345,70 375,100 405,72 435,98 465,74" fill="none" stroke="#8B6BE8" stroke-width="2.5"/>
+            <line x1="255" y1="72" x2="465" y2="72" stroke="#FF5A5A" stroke-width="1" stroke-dasharray="5,3"/>
+            <line x1="255" y1="108" x2="465" y2="108" stroke="#22C55E" stroke-width="1" stroke-dasharray="5,3"/>
+            <text x="470" y="75" fill="#FF5A5A" font-size="9">Resistance</text>
+            <text x="470" y="112" fill="#22C55E" font-size="9">Support</text>
+            <text x="365" y="172" fill="#94A3B8" font-size="10" text-anchor="middle">Buy support, sell resistance</text>
+
+            <!-- Downtrend -->
+            <text x="600" y="18" fill="#FF5A5A" font-size="12" font-weight="700" text-anchor="middle">DOWNTREND ↘</text>
+            <polyline points="520,50 550,70 580,55 610,90 640,75 670,110" fill="none" stroke="#FF5A5A" stroke-width="2.5"/>
+            <circle cx="520" cy="50" r="4" fill="#FF5A5A"/>
+            <text x="522" y="45" fill="#FF5A5A" font-size="9">LH</text>
+            <circle cx="580" cy="55" r="4" fill="#FF5A5A"/>
+            <text x="582" y="50" fill="#FF5A5A" font-size="9">LH</text>
+            <circle cx="550" cy="70" r="4" fill="#FF5A5A" opacity=".6"/>
+            <text x="532" y="85" fill="#FF5A5A" font-size="9" opacity=".7">LL</text>
+            <circle cx="610" cy="90" r="4" fill="#FF5A5A" opacity=".6"/>
+            <text x="614" y="105" fill="#FF5A5A" font-size="9" opacity=".7">LL</text>
+            <text x="600" y="172" fill="#94A3B8" font-size="10" text-anchor="middle">Lower Highs + Lower Lows</text>
+          </svg>
+        </div>
+        <div class="tk"><div class="tkl">⚡ Golden Rule</div><p>"The trend is your friend until it ends." Never trade against the dominant trend. The probability of continuation is always higher than reversal.</p></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="tp">
+        <div class="tpt">Support & Resistance — Role Reversal</div>
+        <div class="chart-box">
+          <div class="chart-title">Role Reversal — Support Becomes Resistance</div>
+          <svg viewBox="0 0 680 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Support line -->
+            <line x1="20" y1="150" x2="680" y2="150" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="25" y="145" fill="#22C55E" font-size="11" font-weight="700">₹40,000 Support</text>
+            <!-- Price bounces off support -->
+            <polyline points="30,120 70,150 110,120 150,155 190,125 230,152 260,100" fill="none" stroke="#22C55E" stroke-width="2.5"/>
+            <!-- Breakdown candle -->
+            <rect x="255" y="148" width="22" height="55" fill="#FF5A5A" rx="2"/>
+            <line x1="266" y1="145" x2="266" y2="148" stroke="#FF5A5A" stroke-width="2"/>
+            <line x1="266" y1="203" x2="266" y2="215" stroke="#FF5A5A" stroke-width="2"/>
+            <text x="268" y="138" fill="#FF5A5A" font-size="10" font-weight="700">BREAKDOWN!</text>
+            <text x="268" y="148" fill="#FF5A5A" font-size="9">High volume</text>
+            <!-- After breakdown - becomes resistance -->
+            <polyline points="280,210 320,180 360,215 400,185 430,210 460,165" fill="none" stroke="#FF5A5A" stroke-width="2.5"/>
+            <!-- Pullback to old support now resistance -->
+            <polyline points="460,165 490,152 510,168" fill="none" stroke="#FF5A5A" stroke-width="2" stroke-dasharray="4,3"/>
+            <circle cx="490" cy="152" r="5" fill="#FF5A5A" opacity=".8"/>
+            <line x1="490" y1="152" x2="490" y2="135" stroke="#FF5A5A" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="500" y="132" fill="#FF5A5A" font-size="10" font-weight="700">SELL HERE</text>
+            <text x="500" y="143" fill="#94A3B8" font-size="9">Resistance now!</text>
+            <!-- Volume bar indicator -->
+            <rect x="255" y="195" width="22" height="15" fill="#FF5A5A" opacity=".5" rx="1"/>
+            <text x="274" y="220" fill="#94A3B8" font-size="9">High Vol</text>
+            <text x="30" y="215" fill="#94A3B8" font-size="10">Price bounces (Support) →</text>
+            <text x="280" y="215" fill="#94A3B8" font-size="10">Breaks with volume →</text>
+            <text x="450" y="215" fill="#FF5A5A" font-size="10" font-weight="600">Now acts as Resistance</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Support</span> — Price level where buyers dominate. Price bounces UP. <span class="w">Resistance</span> — Sellers dominate. Price bounces DOWN.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Role Reversal</strong> — Broken support becomes resistance. Broken resistance becomes support. Markets have memory.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Strength</strong> — More times a level is tested = stronger it is. Three or more clean touches = very strong level.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Best Entries</span> — After a breakout, wait for price to pull back and retest the broken level. Enter at the bounce with a stop just on the other side.</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE E: TIMEFRAMES ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD E</span>
+      <span class="st">Timeframes & Multi-Timeframe Analysis</span>
+      <span class="sc">2 topics</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">Which Timeframe For What?</div>
+        <table>
+          <tr><th>Timeframe</th><th>Trading Style</th><th>Noise Level</th><th>Best For</th></tr>
+          <tr><td><strong>1M / 5M</strong></td><td>Scalping</td><td><span class="w">Extreme</span></td><td>Experienced only. Avoid as beginner.</td></tr>
+          <tr><td><strong>15M / 30M</strong></td><td>Day Trading</td><td><span class="w">High</span></td><td>Good starting point. Clear patterns form.</td></tr>
+          <tr><td><span class="h"><strong>1H</strong></span></td><td>Swing Entry</td><td><span class="g">Moderate</span></td><td>Most popular. Best for confluence check.</td></tr>
+          <tr><td><span class="h"><strong>4H</strong></span></td><td>Swing Trading</td><td><span class="g">Low</span></td><td>Professional favourite. Very reliable signals.</td></tr>
+          <tr><td><strong>1D</strong></td><td>Positional</td><td><span class="gr">Very Low</span></td><td>Big picture. Check daily for overall trend.</td></tr>
+          <tr><td><strong>1W / 1M</strong></td><td>Macro View</td><td><span class="gr">Minimal</span></td><td>Strongest S/R. Institutional money acts here.</td></tr>
+        </table>
+        <div class="tk"><div class="tkl">⚡ Key Insight</div><p>"The same coin looks completely different on different timeframes." Higher timeframe = more reliable signal = less noise = better trade quality.</p></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Multi-Timeframe Analysis (MTF) — Top-Down Approach</div>
+        <div class="fb"><div class="ft">1D (Direction) → 4H (Entry Zone) → 1H (Exact Entry)</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Step 1 — Daily (1D):</span> Confirm the overall trend direction. Is price above or below key S/R? Note major zones.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Step 2 — 4H Chart:</span> Identify the entry zone. Minor S/R, EMA levels, pattern formation — all spotted here.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Step 3 — 1H Chart:</span> Take the exact entry. Wait for trigger candle. Set stop-loss based on this chart.</div></div>
+        <div class="wb"><p>⚠️ <strong>Pro Tip:</strong> If 1D and 4H conflict in direction — SKIP the trade entirely. The highest timeframe always wins.</p></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE F: INDICATORS ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD F</span>
+      <span class="st">Key Indicators — EMA · RSI · MACD · BB · ATR</span>
+      <span class="sc">5 indicators</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">EMA — Exponential Moving Average</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>EMA</strong> gives more weight to recent prices. Use EMA over SMA in crypto — more responsive to current price action.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="gr">Golden Cross:</span> 50 EMA crosses ABOVE 200 EMA = Strong bullish signal. Enter long. <span class="w">Death Cross:</span> 50 EMA below 200 EMA = Bearish.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>EMA Trading Rule:</strong> Price above 50 EMA = Bullish outlook — buy dips. Price below 50 EMA = Bearish — avoid longs.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Whipsaw Warning:</span> In sideways/ranging markets, EMAs give false crossover signals. Always confirm with volume and trend structure first.</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">RSI — Relative Strength Index</div>
+        <div class="chart-box">
+          <div class="chart-title">RSI Visual Guide (0–100 Scale)</div>
+          <svg viewBox="0 0 680 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- RSI meter background -->
+            <rect x="20" y="40" width="640" height="40" fill="#1E3A52" rx="6"/>
+            <!-- Oversold zone -->
+            <rect x="20" y="40" width="128" height="40" fill="#22C55E" rx="6" opacity=".25"/>
+            <text x="84" y="35" fill="#22C55E" font-size="11" font-weight="700" text-anchor="middle">OVERSOLD ZONE</text>
+            <text x="84" y="60" fill="#22C55E" font-size="14" font-weight="700" text-anchor="middle">0–30</text>
+            <text x="84" y="78" fill="#94A3B8" font-size="10" text-anchor="middle">Buy Signal 📈</text>
+            <!-- Neutral zone -->
+            <rect x="148" y="40" width="384" height="40" fill="#8B6BE8" rx="0" opacity=".12"/>
+            <text x="340" y="35" fill="#8B6BE8" font-size="11" text-anchor="middle">NEUTRAL ZONE (30–70)</text>
+            <text x="340" y="60" fill="#CBD5E1" font-size="13" font-weight="600" text-anchor="middle">30 ──────── 70</text>
+            <text x="340" y="78" fill="#94A3B8" font-size="10" text-anchor="middle">No signal — wait for extremes</text>
+            <!-- Overbought zone -->
+            <rect x="532" y="40" width="128" height="40" fill="#FF5A5A" rx="6" opacity=".25"/>
+            <text x="596" y="35" fill="#FF5A5A" font-size="11" font-weight="700" text-anchor="middle">OVERBOUGHT ZONE</text>
+            <text x="596" y="60" fill="#FF5A5A" font-size="14" font-weight="700" text-anchor="middle">70–100</text>
+            <text x="596" y="78" fill="#94A3B8" font-size="10" text-anchor="middle">Sell Signal 📉</text>
+            <!-- RSI current marker -->
+            <line x1="148" y1="30" x2="148" y2="88" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="532" y1="30" x2="532" y2="88" stroke="#FF5A5A" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <!-- Labels below -->
+            <text x="20" y="110" fill="#94A3B8" font-size="10">0</text>
+            <text x="144" y="110" fill="#22C55E" font-size="10">30</text>
+            <text x="528" y="110" fill="#FF5A5A" font-size="10">70</text>
+            <text x="655" y="110" fill="#94A3B8" font-size="10">100</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt">RSI measures <strong>momentum</strong>. Period: 14. Developed by J. Welles Wilder. Available free on TradingView.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Special Case:</span> If RSI is fixed in 70+ region for a prolonged time = extreme momentum. Do NOT short — join the trend instead.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Best Use:</span> RSI + Support level together = High probability buy. RSI + Resistance = High probability sell. Never use RSI alone.</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">MACD — Moving Average Convergence & Divergence</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Components:</strong> MACD Line = 12 EMA − 26 EMA. Signal Line = 9 EMA of MACD. Histogram = MACD − Signal.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="gr">Buy Signal:</span> MACD line crosses ABOVE Signal line. Histogram turns positive (green bars appear).</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">Sell Signal:</span> MACD line crosses BELOW Signal line. Histogram turns negative (red bars appear).</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Convergence</strong> = Two EMAs moving towards each other (weakening trend). <strong>Divergence</strong> = Moving apart (strengthening trend).</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Bollinger Bands — Volatility Tool</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>3 Lines:</strong> Middle = 20-period SMA. Upper = Middle + 2 standard deviations. Lower = Middle − 2 standard deviations.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">BB Squeeze</span> — Bands narrow = market quiet = BIG MOVE COMING. Wait for breakout candle + volume, then enter.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Band Walk</span> — Price hugs Upper Band = Very strong uptrend. Do NOT short just because it looks overbought.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="gr">Buy Setup:</span> Lower band touch + Bullish candle + RSI below 30 = Strong buy. All three must confirm together.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">Sell Setup:</span> Upper band touch + Bearish candle + RSI above 70 = Sell signal. Professional favourite combo.</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">ATR — Average True Range (Volatility + SL Sizing)</div>
+        <div class="ni2"><div class="dot"></div><div class="nt">ATR measures average daily price range over N periods. Default: 14. Higher ATR = more volatile = wider SL needed.</div></div>
+        <div class="fb"><div class="ft">Stop-Loss = Entry Price − (1.5 × ATR) &nbsp;[for a long trade]</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Example:</strong> BTC entry ₹50,000. ATR = ₹2,000. SL = ₹50,000 − (1.5 × ₹2,000) = ₹47,000. Keeps SL outside normal noise.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Also use ATR for:</span> Position sizing (size down in high-volatility periods), identifying potential breakouts (rising ATR = more momentum).</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE G: VOLUME ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD G</span>
+      <span class="st">Volume Analysis — Price's Lie Detector</span>
+      <span class="sc">3 topics</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">Volume — The Truth Behind Price</div>
+        <table>
+          <tr><th>Price</th><th>Volume</th><th>Signal</th><th>Action</th></tr>
+          <tr><td>Price UP ↑</td><td><span class="gr">HIGH</span></td><td><span class="gr">Real move — buyers in control</span></td><td>Valid BUY signal</td></tr>
+          <tr><td>Price DOWN ↓</td><td><span class="gr">HIGH</span></td><td><span class="w">Real move — sellers in control</span></td><td>Valid SELL signal</td></tr>
+          <tr><td>Price UP ↑</td><td><span class="w">LOW</span></td><td>Weak buyers — possible fake pump</td><td>Wait. Confirm first.</td></tr>
+          <tr><td>Price DOWN ↓</td><td><span class="w">LOW</span></td><td>Weak sellers — possible fake dump</td><td>Wait. Confirm first.</td></tr>
+        </table>
+        <div class="tk"><div class="tkl">⚡ Golden Rule</div><p>"Price can lie. Volume cannot." Confirm EVERY signal — candle pattern, breakout, trend — with volume before calling it valid.</p></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Confirming Breakouts with Volume</div>
+        <div class="fb"><div class="ft">Breakout candle volume must be ≥ 1.5× the 20-candle average volume</div></div>
+        <div class="cg">
+          <div class="ccard bull">
+            <h4>✅ REAL Breakout</h4>
+            <p>Strong candle body fully closed outside<br>Volume 1.5x–2x above average<br>Price stays outside after break<br>Confirmed on multiple timeframes<br>Level tested multiple times before</p>
+          </div>
+          <div class="ccard bear">
+            <h4>❌ FAKE Breakout</h4>
+            <p>Wick went outside, body closed inside<br>Volume average or below<br>Price quickly returned back inside<br>Only visible on one timeframe<br>Multiple prior breakout attempts failed</p>
+          </div>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">OBV — On Balance Volume</div>
+        <div class="ni2"><div class="dot"></div><div class="nt">OBV = Running total of volume. Adds volume on green days, subtracts on red days. Shows whether money is flowing IN or OUT.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="gr">OBV + Price BOTH rising</span> = Confirmed uptrend. Institutions are buying. Safe to hold longs.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">OBV falling while Price rises</span> = Bearish divergence. Volume not supporting the move. Reversal likely coming.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt">Add OBV free on TradingView → Indicators → search "OBV".</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE H: DIVERGENCE ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD H</span>
+      <span class="st">Divergence — RSI & MACD Reversal Signals</span>
+      <span class="sc">Visual Guide</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">What is Divergence?</div>
+        <div class="tk"><div class="tkl">⚡ Definition</div><p>"When price and indicator move in opposite directions — a reversal is coming." Divergence = Disagreement between price and RSI/MACD.</p></div>
+        <div class="chart-box">
+          <div class="chart-title">Regular Bearish Divergence — Price Higher High, RSI Lower High</div>
+          <svg viewBox="0 0 680 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Price chart -->
+            <text x="20" y="18" fill="#E2E8F0" font-size="11" font-weight="600">PRICE</text>
+            <polyline points="30,120 80,80 130,100 180,55 230,75 280,40" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+            <!-- Higher high labels -->
+            <circle cx="80" cy="80" r="5" fill="#22C55E"/>
+            <text x="70" y="72" fill="#22C55E" font-size="10" font-weight="700">HH1</text>
+            <circle cx="280" cy="40" r="5" fill="#22C55E"/>
+            <text x="270" y="32" fill="#22C55E" font-size="10" font-weight="700">HH2</text>
+            <!-- Arrow showing higher -->
+            <line x1="80" y1="78" x2="280" y2="42" stroke="#22C55E" stroke-width="1.2" stroke-dasharray="5,3" opacity=".6"/>
+            <text x="155" y="52" fill="#22C55E" font-size="10">Higher ↗</text>
+            <!-- RSI chart -->
+            <text x="20" y="130" fill="#E2E8F0" font-size="11" font-weight="600">RSI</text>
+            <line x1="20" y1="135" x2="680" y2="135" stroke="#1E3A52" stroke-width="1"/>
+            <polyline points="30,148 80,155 130,165 180,158 230,168 280,178" fill="none" stroke="#F5A623" stroke-width="2"/>
+            <!-- RSI lower high labels -->
+            <circle cx="80" cy="155" r="5" fill="#FF5A5A"/>
+            <text x="68" y="150" fill="#FF5A5A" font-size="10" font-weight="700">RH1</text>
+            <circle cx="280" cy="178" r="5" fill="#FF5A5A"/>
+            <text x="268" y="173" fill="#FF5A5A" font-size="10" font-weight="700">RH2</text>
+            <line x1="80" y1="155" x2="280" y2="178" stroke="#FF5A5A" stroke-width="1.2" stroke-dasharray="5,3" opacity=".7"/>
+            <text x="155" y="178" fill="#FF5A5A" font-size="10">Lower ↘</text>
+            <!-- Divergence label -->
+            <text x="350" y="80" fill="#FF5A5A" font-size="14" font-weight="700">DIVERGENCE!</text>
+            <text x="350" y="100" fill="#FF5A5A" font-size="11">Price going UP ↗</text>
+            <text x="350" y="118" fill="#FF5A5A" font-size="11">RSI going DOWN ↘</text>
+            <text x="350" y="145" fill="#CBD5E1" font-size="11">= Sellers gaining strength</text>
+            <text x="350" y="163" fill="#CBD5E1" font-size="11">even as price rises</text>
+            <text x="350" y="190" fill="#FF5A5A" font-size="12" font-weight="700">→ SELL setup coming</text>
+          </svg>
+        </div>
+        <table>
+          <tr><th>Type</th><th>Price</th><th>RSI/MACD</th><th>Signal</th></tr>
+          <tr><td><span class="w"><strong>Regular Bearish</strong></span></td><td>Higher High</td><td>Lower High</td><td><span class="w">Reversal DOWN — Sell setup</span></td></tr>
+          <tr><td><span class="gr"><strong>Regular Bullish</strong></span></td><td>Lower Low</td><td>Higher Low</td><td><span class="gr">Reversal UP — Buy setup</span></td></tr>
+          <tr><td><strong>Hidden Bearish</strong></td><td>Lower High</td><td>Higher High</td><td>Downtrend continues — hold short</td></tr>
+          <tr><td><strong>Hidden Bullish</strong></td><td>Higher Low</td><td>Lower Low</td><td>Uptrend continues — hold long</td></tr>
+        </table>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">How to Trade Divergence — Step by Step</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Step 1:</strong> Add RSI (14) and MACD (12,26,9) to your chart on TradingView.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Step 2:</strong> Mark significant recent Highs and Lows on the price chart.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Step 3:</strong> Compare with the corresponding Highs and Lows on RSI/MACD.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">Step 4: Do NOT enter the moment you spot divergence.</span> Wait for a confirming candle — Engulfing, Shooting Star etc.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Step 5:</strong> SL just beyond the divergence extreme. Target = Next major S/R level. Confirm RR is minimum 1:2.</div></div>
+        <div class="tk"><div class="tkl">⚡ Most Powerful Setup</div><p><strong>Divergence + Support/Resistance Level = Very high probability trade.</strong><br>Best timeframes for divergence: 4H and 1D. Avoid 1M/5M — too many false signals.</p></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE I: BREAKOUT TRADING ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD I</span>
+      <span class="st">Breakout Trading & Entry Strategies</span>
+      <span class="sc">2 topics</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">Real vs Fake Breakouts</div>
+        <div class="cg">
+          <div class="ccard bull"><h4>✅ VALID Breakout</h4><p>Strong candle body — fully closed outside level<br>Volume is 1.5x–2x above average<br>Price stays above the level after break<br>Confirmed on multiple timeframes<br>Level was tested multiple times before</p></div>
+          <div class="ccard bear"><h4>❌ FAKE Breakout (Fakeout)</h4><p>Wick went outside, body closed inside<br>Volume is average or below<br>Price quickly returned back inside<br>Only visible on one timeframe<br>Multiple prior breakout attempts failed</p></div>
+        </div>
+        <div class="wb"><p>⚠️ <strong>RULE: No volume = No trust.</strong> Never trade a breakout without above-average volume. Volume is the confirmation.</p></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Breakout Entry Methods</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Method A — Aggressive Entry:</span> Enter on the same breakout candle or next candle. SL: just below the breakout level. Use when volume is very high + strong candle body.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Method B — Retest Entry (Safer, Recommended):</span> After breakout, price pulls back to retest the broken level. Wait for bounce/reversal candle at that level, then enter. SL: below the retest level. Better R:R.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Targets:</strong> T1 = Previous structure high/low. T2 = Fibonacci Extension 127.2% or 161.8%. T3 = Next major S/R level.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Move SL to break-even</span> once Target 1 is hit. Protect profit. Let remaining position run to T2/T3.</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE J: SMC / ICT ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD J</span>
+      <span class="st">Smart Money Concepts (SMC/ICT) — Advanced</span>
+      <span class="sc ptag premium">PREMIUM</span>
+      <span class="sc">5 concepts</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+
+      <!-- FVG -->
+      <div class="tp">
+        <div class="tpt">1. Fair Value Gap (FVG) — Imbalance Zone</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Definition:</strong> An FVG is a <strong>3-candle structure</strong> where the middle candle is so large that a gap is created between Candle 1 and Candle 3. Price always returns to fill this gap.</div></div>
+        <div class="chart-box">
+          <div class="chart-title">FVG — 3-Candle Structure (Bullish Example)</div>
+          <svg viewBox="0 0 680 240" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Candle 1 (bearish small) -->
+            <text x="80" y="20" fill="#94A3B8" font-size="11" text-anchor="middle">Candle 1</text>
+            <line x1="80" y1="55" x2="80" y2="70" stroke="#FF5A5A" stroke-width="2"/>
+            <rect x="65" y="70" width="30" height="40" fill="#FF5A5A" rx="2"/>
+            <line x1="80" y1="110" x2="80" y2="125" stroke="#FF5A5A" stroke-width="2"/>
+            <!-- FVG zone marker -->
+            <rect x="55" y="110" width="570" height="35" fill="#22C55E" opacity=".12" rx="4"/>
+            <line x1="55" y1="110" x2="625" y2="110" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <line x1="55" y1="145" x2="625" y2="145" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="350" y="131" fill="#22C55E" font-size="12" font-weight="700" text-anchor="middle">⬅ FVG ZONE (Bullish) — Candle 1 Low to Candle 3 High</text>
+            <!-- Candle 2 (big bullish engine) -->
+            <text x="200" y="20" fill="#94A3B8" font-size="11" text-anchor="middle">Candle 2 (Engine)</text>
+            <line x1="200" y1="45" x2="200" y2="60" stroke="#22C55E" stroke-width="2"/>
+            <rect x="182" y="60" width="36" height="90" fill="#22C55E" rx="2"/>
+            <line x1="200" y1="150" x2="200" y2="165" stroke="#22C55E" stroke-width="2"/>
+            <text x="200" y="185" fill="#22C55E" font-size="10" text-anchor="middle" font-weight="700">BIG BULLISH CANDLE</text>
+            <text x="200" y="197" fill="#94A3B8" font-size="9" text-anchor="middle">Creates the imbalance</text>
+            <!-- Candle 3 (bullish small) -->
+            <text x="320" y="20" fill="#94A3B8" font-size="11" text-anchor="middle">Candle 3</text>
+            <line x1="320" y1="35" x2="320" y2="50" stroke="#22C55E" stroke-width="2"/>
+            <rect x="305" y="50" width="30" height="35" fill="#22C55E" rx="2" opacity=".8"/>
+            <line x1="320" y1="85" x2="320" y2="100" stroke="#22C55E" stroke-width="2"/>
+            <!-- Price returns to FVG -->
+            <polyline points="360,75 400,60 440,50 480,55 520,45 560,60 595,120 610,135" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="480" y="38" fill="#94A3B8" font-size="10" text-anchor="middle">Price continues up...</text>
+            <text x="595" y="170" fill="#22C55E" font-size="11" font-weight="700" text-anchor="middle">Returns to</text>
+            <text x="595" y="183" fill="#22C55E" font-size="11" font-weight="700" text-anchor="middle">FVG zone!</text>
+            <!-- Bounce from FVG -->
+            <polyline points="610,130 630,115 650,90" fill="none" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="640" y="85" fill="#22C55E" font-size="11" font-weight="700">↑ BUY</text>
+            <!-- Labels for FVG zone boundaries -->
+            <text x="630" y="108" fill="#22C55E" font-size="10">C1 Low</text>
+            <text x="630" y="148" fill="#22C55E" font-size="10">C3 High</text>
+            <!-- CE line -->
+            <line x1="55" y1="127" x2="625" y2="127" stroke="#F5A623" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+            <text x="30" y="131" fill="#F5A623" font-size="9">CE</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">Bullish FVG</span> = C1 Low to C3 High = Acts as <strong>Support</strong>. Price returns → bounces UP. Entry: on bounce from FVG zone.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">Bearish FVG</span> = C1 High to C3 Low = Acts as <strong>Resistance</strong>. Price returns → drops DOWN. Entry: on rejection from FVG zone.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">CE (Consequent Encroachment)</span> = The exact 50% midpoint of the FVG. Price reacts most strongly at CE — best entry level within the zone.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Key Rules:</strong> Higher Timeframe FVG (4H/1D) > Lower Timeframe FVG. Fresher FVG = more reliable. Once fully filled = invalidated.</div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Volume Gap -->
+      <div class="tp">
+        <div class="tpt">2. Volume Gap — Low Volume Node (LVN)</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Volume Gap</strong> = A price area where very little or no trading occurred. Price passes through this zone QUICKLY with no meaningful reaction.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Difference from FVG:</strong> FVG = Price skipped those levels (price gap). Volume Gap = Price passed through, but with minimal volume (thin area on Volume Profile).</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="h">LVN (Low Volume Node)</span> = Volume Gap area. Price passes through fast — no S/R here. <span class="g">HVN (High Volume Node)</span> = Strong S/R zone.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Example:</strong> BTC Volume Profile shows LVN at ₹35–36L and HVN at ₹34L and ₹37L. If price breaks below ₹36L → it races to ₹34L HVN instantly.</div></div>
+        <div class="fb"><div class="ft">Strategy: Enter at LVN start → Target nearest HVN · SL: opposite HVN</div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- BPR -->
+      <div class="tp">
+        <div class="tpt">3. Balanced Price Range (BPR) — Highest Confidence Zone</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>BPR</strong> = When a Bullish FVG and a Bearish FVG OVERLAP in the same price area. The overlapping zone = BPR. <strong>Highest confidence entry in all of SMC.</strong></div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Why powerful:</strong> Two opposing FVGs overlapping = Both buyers and sellers had institutional activity at this level. Maximum concentration of smart money interest.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Entry:</span> Wait for price to enter BPR zone → price to reach CE (50%) → confirming candle → Enter. SL: outside BPR zone. Target: next liquidity level.</div></div>
+        <table>
+          <tr><th>Setup</th><th>Probability</th><th>Notes</th></tr>
+          <tr><td>Single FVG</td><td>Moderate</td><td>Good setup, use with trend</td></tr>
+          <tr><td>FVG + Order Block</td><td>High</td><td>Very good setup</td></tr>
+          <tr><td><span class="h"><strong>BPR (double FVG overlap)</strong></span></td><td><span class="h"><strong>Very High</strong></span></td><td><span class="h"><strong>Excellent — ICT's best</strong></span></td></tr>
+          <tr><td><span class="g"><strong>BPR + Order Block</strong></span></td><td><span class="g"><strong>Premium</strong></span></td><td><span class="g"><strong>Highest possible probability</strong></span></td></tr>
+        </table>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Order Block -->
+      <div class="tp">
+        <div class="tpt">4. Order Block (OB) — Institutional Entry Zone</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>ICT Definition:</strong> An Order Block is the LAST candle moving in the OPPOSITE direction before a strong impulsive move. This is where institutions placed their large orders.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="gr">Bullish OB</span> = Last RED candle before a strong bullish move. Price returns → bounces UP. <span class="w">Bearish OB</span> = Last GREEN candle before a strong bearish move. Price returns → drops DOWN.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Why price returns:</strong> Institutions cannot fill massive orders at once. A portion remains unfilled. Price returns to fill those remaining institutional orders.</div></div>
+        <div class="chart-box">
+          <div class="chart-title">Bullish Order Block — Trade Setup</div>
+          <svg viewBox="0 0 680 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Downtrend leading to OB -->
+            <polyline points="30,50 70,70 110,55 150,80 190,65 230,90" fill="none" stroke="#FF5A5A" stroke-width="2"/>
+            <!-- Last red candle (OB) -->
+            <rect x="220" y="88" width="25" height="40" fill="#FF5A5A" rx="2"/>
+            <line x1="232" y1="82" x2="232" y2="88" stroke="#FF5A5A" stroke-width="2"/>
+            <line x1="232" y1="128" x2="232" y2="138" stroke="#FF5A5A" stroke-width="2"/>
+            <rect x="215" y="86" width="35" height="56" fill="#22C55E" opacity=".2" rx="3"/>
+            <line x1="215" y1="86" x2="650" y2="86" stroke="#22C55E" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <line x1="215" y1="142" x2="650" y2="142" stroke="#22C55E" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <!-- OB label -->
+            <text x="232" y="175" fill="#22C55E" font-size="11" font-weight="700" text-anchor="middle">BULLISH OB</text>
+            <text x="232" y="188" fill="#94A3B8" font-size="9" text-anchor="middle">Last red before big up</text>
+            <!-- Big bullish impulse move -->
+            <polyline points="248,130 280,100 310,80 340,55 370,35 400,18" fill="none" stroke="#22C55E" stroke-width="3"/>
+            <text x="360" y="14" fill="#22C55E" font-size="11" font-weight="700">STRONG IMPULSE ↑</text>
+            <text x="360" y="26" fill="#94A3B8" font-size="9">(OB created this move)</text>
+            <!-- Price returns to OB -->
+            <polyline points="400,18 430,25 460,35 490,55 520,75 545,115" fill="none" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <text x="470" y="50" fill="#94A3B8" font-size="10">Price returns…</text>
+            <!-- Entry at OB -->
+            <circle cx="545" cy="115" r="7" fill="#22C55E" opacity=".8"/>
+            <text x="555" y="110" fill="#22C55E" font-size="11" font-weight="700">ENTER LONG HERE</text>
+            <text x="555" y="123" fill="#94A3B8" font-size="9">Confirming candle in OB zone</text>
+            <!-- SL label -->
+            <line x1="545" y1="145" x2="650" y2="145" stroke="#FF5A5A" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="600" y="158" fill="#FF5A5A" font-size="10" text-anchor="middle">SL: Below OB</text>
+            <!-- OB zone labels -->
+            <text x="138" y="83" fill="#22C55E" font-size="9">OB Top</text>
+            <text x="138" y="145" fill="#22C55E" font-size="9">OB Bottom</text>
+            <!-- CE line -->
+            <line x1="215" y1="114" x2="650" y2="114" stroke="#F5A623" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+            <text x="655" y="117" fill="#F5A623" font-size="9">CE</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Validity Rules:</span> Strong impulse move after OB ✓ · Fresh (first touch) ✓ · HTF trend aligned ✓ · FVG present with OB ✓</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="w">Avoid:</span> OB already touched/mitigated. OB against HTF trend. Entering without candle confirmation. SL placed inside the OB zone.</div></div>
+        <div class="fb"><div class="ft">Target RR: Minimum 1:3. OB = tight SL + distant target = excellent RR consistently.</div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Inducement -->
+      <div class="tp">
+        <div class="tpt">5. Inducement (IDM) — How Smart Money Traps Retail</div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>IDM Definition:</strong> A deliberate false move by Smart Money — designed to trigger retail stop-losses and pending orders, collecting their liquidity before the actual move happens in the opposite direction.</div></div>
+        <div class="chart-box">
+          <div class="chart-title">Inducement (Stop Hunt) — Classic Setup</div>
+          <svg viewBox="0 0 680 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Consolidation range -->
+            <line x1="30" y1="80" x2="680" y2="80" stroke="#22C55E" stroke-width="1.2" stroke-dasharray="5,4" opacity=".7"/>
+            <line x1="30" y1="155" x2="680" y2="155" stroke="#FF5A5A" stroke-width="1.2" stroke-dasharray="5,4" opacity=".7"/>
+            <text x="15" y="78" fill="#22C55E" font-size="9">HIGH</text>
+            <text x="15" y="153" fill="#FF5A5A" font-size="9">LOW</text>
+            <!-- Price inside range -->
+            <polyline points="40,120 70,100 100,130 130,95 160,125 190,100" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+            <!-- Fake breakout above high (IDM spike) -->
+            <line x1="210" y1="80" x2="210" y2="58" stroke="#FF5A5A" stroke-width="2"/>
+            <rect x="198" y="75" width="24" height="20" fill="#22C55E" rx="2" opacity=".6"/>
+            <line x1="210" y1="95" x2="210" y2="105" stroke="#22C55E" stroke-width="2"/>
+            <text x="210" y="50" fill="#FF5A5A" font-size="11" font-weight="700" text-anchor="middle">IDM SPIKE</text>
+            <text x="210" y="40" fill="#FF5A5A" font-size="9" text-anchor="middle">Fake breakout!</text>
+            <!-- Retail buys here (fooled) -->
+            <text x="240" y="62" fill="#94A3B8" font-size="9">← Retail BUYS here (FOMO)</text>
+            <text x="240" y="73" fill="#94A3B8" font-size="9">← SL placed above</text>
+            <!-- Smart money reverses -->
+            <polyline points="225,90 260,100 300,120 340,145 380,160 420,170 460,175" fill="none" stroke="#FF5A5A" stroke-width="2.5"/>
+            <text x="310" y="118" fill="#FF5A5A" font-size="11" font-weight="700">ACTUAL MOVE ↓</text>
+            <text x="310" y="130" fill="#94A3B8" font-size="9">Smart money SELLS</text>
+            <!-- Retail trapped -->
+            <text x="340" y="165" fill="#FF5A5A" font-size="10">Retail TRAPPED ↓</text>
+            <text x="340" y="177" fill="#94A3B8" font-size="9">Stop-loss hits → Loss</text>
+            <!-- BPR/OB label where to enter -->
+            <rect x="458" y="162" width="200" height="30" fill="#22C55E" opacity=".1" rx="6"/>
+            <line x1="458" y1="162" x2="658" y2="162" stroke="#22C55E" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="458" y1="192" x2="658" y2="192" stroke="#22C55E" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="558" y="180" fill="#22C55E" font-size="10" text-anchor="middle">Smart trader SELLS here</text>
+            <!-- Example numbers -->
+            <text x="30" y="200" fill="#CBD5E1" font-size="10">Example: BTC equal highs at ₹46,000. IDM spike to ₹46,100.</text>
+            <text x="30" y="212" fill="#CBD5E1" font-size="10">Entry: Sell ₹46,000. SL: ₹46,150. Target: ₹44,000. R:R = 1:10 🔥</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>How to Identify IDM:</strong> Equal Highs or Equal Lows (retail stop cluster) · Long rejection wick (body closed back inside) · Low volume on breakout · Price quickly returned.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Trading IDM:</span> Identify equal highs/lows → anticipate IDM sweep → after sweep, enter in real move direction → SL just above IDM spike → Target: next liquidity level.</div></div>
+        <div class="tk"><div class="tkl">⚡ Golden Rule</div><p>"When the market appears obvious and everyone agrees on a direction → Smart money is likely planning the exact opposite. Obvious trades are retail traps. Hidden moves are institutional."</p></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Complete Framework -->
+      <div class="tp">
+        <div class="tpt">SMC Complete Framework — Using All Concepts Together</div>
+        <table>
+          <tr><th>Setup</th><th>Probability</th><th>Use When</th></tr>
+          <tr><td>Volume Gap alone</td><td>Supporting only</td><td>Not standalone — adds context</td></tr>
+          <tr><td>Single FVG</td><td>Moderate</td><td>With trend confirmation</td></tr>
+          <tr><td>Order Block alone</td><td>Good</td><td>Fresh, HTF aligned</td></tr>
+          <tr><td>OB + FVG</td><td>Very Good</td><td>Same area, HTF aligned</td></tr>
+          <tr><td><span class="h"><strong>BPR (double FVG)</strong></span></td><td><span class="h"><strong>Excellent</strong></span></td><td><span class="h">Both FVGs overlap, trend confirmed</span></td></tr>
+          <tr><td><span class="g"><strong>HTF OB + BPR + FVG + IDM</strong></span></td><td><span class="g"><strong>PREMIUM</strong></span></td><td><span class="g"><strong>Highest possible setup — all aligned</strong></span></td></tr>
+        </table>
+        <div class="fb"><div class="ft">Best Platform: TradingView (free) · Best Timeframe: 4H OB + 15M entry</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE K: FIBONACCI ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD K</span>
+      <span class="st">Fibonacci Retracements & Extensions</span>
+      <span class="sc">3 topics</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">Fibonacci Retracement Levels</div>
+        <div class="chart-box">
+          <div class="chart-title">Fibonacci Retracement — Drawing from Swing Low to Swing High</div>
+          <svg viewBox="0 0 680 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Price move up -->
+            <polyline points="60,220 100,200 140,175 180,150 220,120 260,85 300,55" fill="none" stroke="#22C55E" stroke-width="2.5"/>
+            <!-- Fib levels (horizontal) -->
+            <!-- 0% = High -->
+            <line x1="40" y1="55" x2="640" y2="55" stroke="#22C55E" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <text x="645" y="59" fill="#22C55E" font-size="11" font-weight="700">0% (High) ₹60K</text>
+            <!-- 23.6% -->
+            <line x1="40" y1="93" x2="640" y2="93" stroke="#7F9AB5" stroke-width="1" stroke-dasharray="4,4" opacity=".7"/>
+            <text x="645" y="97" fill="#94A3B8" font-size="10">23.6% ₹56K</text>
+            <!-- 38.2% -->
+            <line x1="40" y1="118" x2="640" y2="118" stroke="#8B6BE8" stroke-width="1.2" stroke-dasharray="5,3"/>
+            <text x="645" y="122" fill="#8B6BE8" font-size="10" font-weight="600">38.2% ₹53K</text>
+            <!-- 50% -->
+            <line x1="40" y1="138" x2="640" y2="138" stroke="#F5A623" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="645" y="142" fill="#F5A623" font-size="11" font-weight="700">50% ₹50K ← KEY</text>
+            <!-- 61.8% GOLDEN RATIO -->
+            <line x1="40" y1="158" x2="640" y2="158" stroke="#0CCFBE" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="645" y="162" fill="#0CCFBE" font-size="12" font-weight="700">61.8% ₹47K 🔥GOLDEN</text>
+            <!-- 78.6% -->
+            <line x1="40" y1="182" x2="640" y2="182" stroke="#FF5A5A" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <text x="645" y="186" fill="#FF5A5A" font-size="10">78.6% ₹44K</text>
+            <!-- 100% = Low -->
+            <line x1="40" y1="220" x2="640" y2="220" stroke="#FF5A5A" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <text x="645" y="224" fill="#FF5A5A" font-size="11" font-weight="700">100% (Low) ₹40K</text>
+            <!-- Retracement move -->
+            <polyline points="300,55 330,75 360,90 390,115 420,155 440,165" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- Bounce from 61.8% -->
+            <circle cx="440" cy="158" r="6" fill="#0CCFBE"/>
+            <text x="455" y="155" fill="#0CCFBE" font-size="11" font-weight="700">BUY HERE!</text>
+            <polyline points="440,158 460,140 490,118 520,95 550,70 575,45" fill="none" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="555" y="40" fill="#22C55E" font-size="11" font-weight="700">↑ Rally continues</text>
+            <!-- Draw tool instruction -->
+            <text x="40" y="248" fill="#94A3B8" font-size="10">TradingView: Fibonacci Retracement tool → Click Swing Low → Drag to Swing High</text>
+          </svg>
+        </div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">Most important levels:</span> <strong>38.2%</strong> (shallow retracement in strong trend), <strong>50%</strong> (midpoint — psychological), <span class="h">61.8%</span> (Golden Ratio — most powerful, most reliable), 78.6% (deep retracement).</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Golden Ratio (61.8%)</strong> = Appears throughout nature (nautilus shells, spiral galaxies). In markets, price reverses most frequently at this level. Combine with OB or FVG for premium entry.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>NOT a guarantee</strong> — Fibonacci is a probability tool, not a certainty. Never use alone. Always confirm with another signal (candle pattern, volume, S/R level).</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Fibonacci Extensions — Profit Targets</div>
+        <div class="ni2"><div class="dot"></div><div class="nt">Extensions project <strong>potential profit targets beyond</strong> the initial swing. Used to set Target 1, Target 2, Target 3 for a trade.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt">Key extension levels: <span class="g">127.2%</span> (conservative target 1), <span class="g">161.8%</span> (main target 2), <span class="g">261.8%</span> (extended target 3 for strong trends).</div></div>
+        <div class="fb"><div class="ft">Entry at 61.8% retracement → T1: 127.2% extension → T2: 161.8% extension</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Combined with Other Indicators:</strong> Fibonacci works best when extension level coincides with a major S/R zone, EMA level, or Volume Profile HVN. Three confluences at the same level = high probability target.</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE L: CONFLUENCE ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD L</span>
+      <span class="st">Confluence Trading & Pre-Trade Checklist</span>
+      <span class="sc">Core System</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">What is Confluence?</div>
+        <div class="tk"><div class="tkl">⚡ Definition</div><p>"One signal = a guess. Three signals together = a high probability trade." Confluence = Multiple independent tools agreeing on the same level and direction.</p></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Strong BUY Confluence Example (6/6):</strong></div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt">✅ Price at a major Support level · ✅ 200 EMA at same level (dynamic support) · ✅ RSI below 30 (oversold) · ✅ Bullish Engulfing candle has formed · ✅ Volume above average · ✅ Fibonacci 61.8% retracement at same level</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><span class="g">= 6 confirmations → Very high probability BUY trade.</span></div></div>
+        <div class="wb"><p>⚠️ <strong>Rule:</strong> Minimum 3 confirmations required. Fewer than 3 — SKIP the trade entirely. Be patient. Better setups always come.</p></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Pre-Trade Checklist — 8 Steps (Print & Keep at Desk)</div>
+        <div class="fb"><div class="ft">"A rule-based trader will ALWAYS outperform an emotion-based trader."</div></div>
+        <table>
+          <tr><th>#</th><th>Check</th><th>What to Confirm</th></tr>
+          <tr><td>1</td><td><strong>TREND</strong></td><td>Is the 1D chart bullish or bearish? Trade WITH the trend — never against it.</td></tr>
+          <tr><td>2</td><td><strong>MTF ALIGNMENT</strong></td><td>Do 4H and 1H confirm the same direction? If they conflict → SKIP.</td></tr>
+          <tr><td>3</td><td><strong>S/R LEVEL</strong></td><td>Is entry near an important support or resistance? Proximity to S/R matters.</td></tr>
+          <tr><td>4</td><td><strong>CANDLE PATTERN</strong></td><td>Has a confirming candle formed? Engulfing, Hammer, Rejection Wick etc.</td></tr>
+          <tr><td>5</td><td><strong>VOLUME</strong></td><td>Is volume above average? Conviction in the move? Low volume = skip it.</td></tr>
+          <tr><td>6</td><td><strong>INDICATORS</strong></td><td>Do RSI + MACD + BB all confirm the direction? All three pointing same way?</td></tr>
+          <tr><td>7</td><td><span class="w"><strong>STOP-LOSS</strong></span></td><td>ATR-based SL placed and confirmed. This line is FIRM — never move it wider.</td></tr>
+          <tr><td>8</td><td><span class="g"><strong>RR + POSITION SIZE</strong></span></td><td>Is RR at least 1:2? Is 2% position sizing rule applied? Both must be yes.</td></tr>
+        </table>
+        <div class="tk"><div class="tkl">⚡ Final Rules</div><p><strong>3+ checks = TAKE THE TRADE.</strong> Fewer than 3 = SKIP IT — wait for a better setup.<br><br>Remember: Patience is a core trading skill. Not every day needs a trade. The market will always offer another setup.</p></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE M: PSYCHOLOGY ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD M</span>
+      <span class="st">Trading Psychology — 80% Mental, 20% Technical</span>
+      <span class="sc">Critical</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">5 Psychology Traps Every Trader Faces</div>
+        <table>
+          <tr><th>#</th><th>Trap</th><th>How It Hurts You</th><th>The Rule</th></tr>
+          <tr><td>1</td><td><span class="w"><strong>FOMO</strong></span></td><td>"Coin up 100%, must buy now!" → Enter at top → Instant loss.</td><td>If the train left, wait for the next one. Setups repeat.</td></tr>
+          <tr><td>2</td><td><span class="w"><strong>GREED</strong></span></td><td>Trade winning, you hold for "more" → It reverses → Profit disappears.</td><td>Set your target and follow it. Book partial profit at T1.</td></tr>
+          <tr><td>3</td><td><span class="w"><strong>FEAR</strong></span></td><td>"Maybe it will recover" → Small loss becomes very large loss.</td><td>The loss exists when SL level is hit. SL only confirms it.</td></tr>
+          <tr><td>4</td><td><span class="w"><strong>REVENGE TRADING</strong></span></td><td>"I will recover this now" → Bigger position, rules broken → More losses.</td><td>After a loss, stop trading for the day. Return tomorrow fresh.</td></tr>
+          <tr><td>5</td><td><span class="w"><strong>OVERCONFIDENCE</strong></span></td><td>Start breaking rules after wins → One big loss wipes all previous wins.</td><td>The market humbles everyone. Every trade is a new trade.</td></tr>
+        </table>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Loss Aversion & Emotional Discipline</div>
+        <div class="tk"><div class="tkl">⚡ Science (Kahneman & Tversky)</div><p>Losing ₹1,000 feels <strong>2× more painful</strong> than gaining ₹1,000 feels good. This is Loss Aversion — and it causes traders to hold losers too long and cut winners too early. Recognise it in yourself.</p></div>
+        <table>
+          <tr><th>❌ Wrong Behavior</th><th>✅ Correct Behavior</th></tr>
+          <tr><td>Remove SL before it hits</td><td>SL is a firm line — never move it wider</td></tr>
+          <tr><td>Hold loser hoping to recover</td><td>Respect the signal and cut the loss cleanly</td></tr>
+          <tr><td>Close winner early from fear</td><td>Protect winner with trailing SL</td></tr>
+          <tr><td>Average down on losers (add to losing trade)</td><td>Never add capital to a losing trade</td></tr>
+        </table>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Building Discipline:</strong> Write all rules when calm. Follow them during trades — no new decisions in the moment.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Daily Loss Limit:</strong> Set 3–5% maximum daily loss. If hit, stop trading for the day. No exceptions.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Small Sizes While Learning:</strong> Emotion grows with stake size. Trade tiny while building skills. Skill first, size later.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Journal:</strong> Write emotions after every trade. What you can name, you can control. Patterns will emerge after 30 trades.</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ═══════════ MODULE N: JOURNAL & SESSIONS ═══════════ -->
+  <div class="sb">
+    <div class="sh" onclick="tog(this)">
+      <span class="sn">MOD N</span>
+      <span class="st">Trading Journal · Sessions · Risk Management</span>
+      <span class="sc">3 topics</span><span class="sa">▼</span>
+    </div>
+    <div class="nb2"><div class="ni">
+      <div class="tp">
+        <div class="tpt">Trading Journal — Non-Negotiable Habit</div>
+        <div class="tk"><div class="tkl">⚡ Why Journal</div><p>"Traders who do not keep a journal repeat the same mistakes indefinitely." The journal finds your edge — your highest win-rate setup, your best timeframe, your biggest mental weakness.</p></div>
+        <table>
+          <tr><th>Field</th><th>What to Record</th><th>Field</th><th>What to Record</th></tr>
+          <tr><td>Date & Time</td><td>Exact entry timestamp</td><td>Exit Price</td><td>Actual exit price</td></tr>
+          <tr><td>Coin / Pair</td><td>BTC/USDT, ETH/USDT</td><td>P&L</td><td>₹ amount + percentage</td></tr>
+          <tr><td>Timeframe</td><td>1H, 4H, 1D</td><td>SL Hit?</td><td>Yes / No</td></tr>
+          <tr><td>Direction</td><td>Long (Buy) / Short (Sell)</td><td>Emotional State</td><td>Calm / FOMO / Greedy</td></tr>
+          <tr><td>Entry Price</td><td>Exact price</td><td>What Went Right</td><td>Execution positives</td></tr>
+          <tr><td>Stop-Loss</td><td>SL price + % from entry</td><td>What Went Wrong</td><td>Mistakes made</td></tr>
+          <tr><td>Target</td><td>T1 and T2 levels</td><td>Lesson</td><td>One key takeaway</td></tr>
+          <tr><td>Risk:Reward</td><td>Calculate before entry</td><td>Position Size</td><td>Coins + capital used</td></tr>
+        </table>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Tools:</strong> Google Sheets (free) · Excel · Notion · Edgewonk (paid, most advanced)</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Trading Sessions — India (IST) Timings</div>
+        <table>
+          <tr><th>Session</th><th>IST Timing</th><th>Volume</th><th>Best For</th></tr>
+          <tr><td><strong>Asian Session</strong></td><td>5:30 AM – 1:30 PM</td><td>Moderate</td><td>Swing traders setting positions</td></tr>
+          <tr><td><strong>London Session</strong></td><td>1:30 PM – 6:30 PM</td><td>High</td><td>Breakouts begin. Large moves start.</td></tr>
+          <tr><td><span class="h"><strong>New York Session</strong></span></td><td>6:30 PM – 12:30 AM</td><td><span class="h">Highest</span></td><td>Most volatile. Major news reactions.</td></tr>
+          <tr><td><span class="g"><strong>London + NY Overlap</strong></span></td><td><strong>6:30 PM – 9:30 PM</strong></td><td><span class="g">PEAK</span></td><td><span class="g">Best time to trade. Maximum liquidity.</span></td></tr>
+        </table>
+        <div class="tk"><div class="tkl">⚡ Peak Window</div><p><strong>6:30 PM – 9:30 PM IST</strong> is the best trading window for Indian traders. London + NY overlap = peak global liquidity. Most reliable breakouts confirm here. Plan your trading around this window.</p></div>
+      </div>
+      <div class="hr"></div>
+      <div class="tp">
+        <div class="tpt">Risk Management — Complete Framework</div>
+        <div class="fb"><div class="ft">Position Size = (Capital × 2%) ÷ (Entry Price − Stop-Loss Price)</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>2% Rule:</strong> ₹1,00,000 capital = ₹2,000 max risk per trade. Even 20 consecutive losses = only 40% drawdown. You stay alive.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Minimum R:R = 1:2.</strong> Risk ₹1, target minimum ₹2. With 1:2 RR, you profit even with only 34% win rate. Math works in your favour.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Max 3–5 positions simultaneously.</strong> Correlated positions (BTC + ETH + SOL all dropping together) amplify losses. Diversify across setups.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>Daily Loss Limit: 3–5% of capital.</strong> If hit — stop for the day. Mandatory. Emotional trading after losses destroys accounts.</div></div>
+        <div class="ni2"><div class="dot"></div><div class="nt"><strong>After hitting SL:</strong> Do NOT take another trade immediately. Walk away. Come back after 30 minutes minimum. Revenge trading is the #1 account destroyer.</div></div>
+        <table>
+          <tr><th>Loss in Account</th><th>Gain Needed to Recover</th><th>Lesson</th></tr>
+          <tr><td>10% loss</td><td>+11.1% to recover</td><td>Manageable — small trades</td></tr>
+          <tr><td>25% loss</td><td>+33.3% to recover</td><td>Serious — reassess strategy</td></tr>
+          <tr><td>50% loss</td><td>+100% to recover</td><td>Dangerous — stop and study</td></tr>
+          <tr><td style="color:#FF5A5A"><strong>90% loss</strong></td><td style="color:#FF5A5A"><strong>+900% to recover</strong></td><td style="color:#FF5A5A"><strong>Nearly impossible</strong></td></tr>
+        </table>
+      </div>
+    </div></div>
+  </div>
+
+</div><!-- end wrap -->
+
+<div style="text-align:center;padding:2rem;font-size:.73rem;color:#3A5568;border-top:1px solid #1E3A52">
+  <strong style="color:#7F9AB5">Crypto Bhrata — Technical Analysis Notes Portal</strong><br>
+  View-only. Copying, downloading and printing are disabled. © 2025 Crypto Bhrata.<br>
+  <span id="fs"></span>
+</div>
+
+</div><!-- end portal -->
+
+<script>
+const STUDENTS=[
+  {id:"rahul",pass:"ta2025r"},
+  {id:"priya",pass:"ta2025p"},
+  {id:"ankit",pass:"ta2025a"},
+  {id:"sneha",pass:"ta2025s"},
+  {id:"vikram",pass:"ta2025v"},
+  /* Add more students here:
+  {id:"student_name",pass:"unique_password"}, */
+];
+const MASTER={id:"admin",pass:"cbhrata@ta2025"};
+
+function doLogin(){
+  const id=document.getElementById('uid').value.trim().toLowerCase();
+  const pw=document.getElementById('upw').value.trim();
+  const err=document.getElementById('lerr');
+  if(!id||!pw){err.textContent="❌ Please enter both fields.";err.style.display='block';return;}
+  let found=null;
+  if(id===MASTER.id&&pw===MASTER.pass)found={id:"Admin"};
+  else found=STUDENTS.find(s=>s.id.toLowerCase()===id&&s.pass===pw);
+  if(!found){err.textContent="❌ Incorrect ID or access key. Contact instructor.";err.style.display='block';return;}
+  const name=found.id.charAt(0).toUpperCase()+found.id.slice(1);
+  sessionStorage.setItem('ta_student',name);
+  launch(name);
+}
+
+document.getElementById('upw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+function launch(name){
+  document.getElementById('ls').style.display='none';
+  document.getElementById('portal').style.display='block';
+  document.getElementById('wm').style.display='block';
+  document.getElementById('snb').textContent='👤 '+name;
+  document.getElementById('fs').textContent='Viewing as: '+name+' · Session only.';
+  ['wt1','wt2','wt3'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent='CRYPTO BHRATA — '+name.toUpperCase()+' — PERSONAL COPY — DO NOT SHARE';
+  });
+}
+
+function doLogout(){sessionStorage.removeItem('ta_student');location.reload()}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const s=sessionStorage.getItem('ta_student');
+  if(s)launch(s);
+});
+
+let openC=0;
+function tog(h){
+  const b=h.nextElementSibling;
+  const isOpen=h.classList.contains('open');
+  if(isOpen){h.classList.remove('open');b.classList.remove('open');openC=Math.max(0,openC-1);}
+  else{h.classList.add('open');b.classList.add('open');openC++;}
+  const total=document.querySelectorAll('.sh').length;
+  const pct=Math.round((openC/total)*100);
+  document.getElementById('pgf').style.width=pct+'%';
+  document.getElementById('pgt').textContent=openC+' / '+total+' modules opened';
+}
+
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&['c','a','s','p','u','j'].includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='F12'||e.key==='PrintScreen')e.preventDefault();
+});
+document.addEventListener('dragstart',e=>e.preventDefault());
+</script>
+</body>
+</html>
